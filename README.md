@@ -1,5 +1,80 @@
 # 신성오 202630112
 
+
+## 12월 3일
+
+### 1. 선택 정렬(Selection Sort)
+배열에서 가장 작은 값을 찾아 앞쪽부터 차례대로 정렬하는 방법이다.
+
+- `min_index` : 가장 작은 값의 위치를 저장
+- `i` : 정렬할 위치
+- `j` : 최솟값을 찾기 위한 비교 위치
+
+```python
+def min_index(arr):
+    n = len(arr)
+    for i in range(0, n-1):
+        min_index = i
+        for j in range(i+1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+
+test_arr = [5, 2, 9, 1, 15, 6]
+
+print("정렬 결과:", min_index(test_arr))
+```
+
+- `len(arr)` : 배열의 길이 확인
+- `min_index = i` : 현재 위치를 최솟값 위치로 설정
+- `arr[j] < arr[min_index]` : 더 작은 값이 있는지 비교
+- `min_index = j` : 최솟값의 위치 갱신
+- `arr[i], arr[min_index]` : 최솟값과 현재 위치의 값 교환
+- `return arr` : 정렬된 배열 반환
+
+### 2. 삽입 정렬(Insertion Sort)
+배열의 앞부분을 정렬된 상태로 만들면서 새로운 값을 알맞은 위치에 삽입하는 방법이다.
+
+```python
+def insertion_sort(arr):
+    for i in range(0, len(arr)):
+        for j in range(i, 0, -1):
+            if arr[j-1] > arr[j]:
+                arr[j-1], arr[j] = arr[j], arr[j-1]
+    return arr
+
+before = [31, 5, 9, 12, 15]
+
+print("before: ", before)
+after = insertion_sort(before)
+print("after: ", after)
+```
+
+- `i` : 정렬할 다음 위치
+- `j` : 현재 값과 앞쪽 값을 비교하는 위치
+- `arr[j-1] > arr[j]` : 앞의 값이 더 크면 위치 교환
+- `range(i, 0, -1)` : 뒤에서 앞으로 이동하며 비교
+- `return arr` : 정렬된 배열 반환
+
+### 3. 정렬 알고리즘 비교
+
+| 구분 | 선택 정렬 | 삽입 정렬 |
+|---|---|---|
+| 정렬 방법 | 최솟값 선택 | 알맞은 위치에 삽입 |
+| 비교 방향 | 앞에서 뒤로 | 뒤에서 앞으로 |
+| 주요 변수 | `min_index` | `i`, `j` |
+| 교환 방식 | 최솟값과 교환 | 앞뒤 값 교환 |
+
+### 핵심 정리
+- 선택 정렬은 가장 작은 값을 찾아 앞에서부터 정렬한다.
+- 삽입 정렬은 정렬된 부분에 새로운 값을 알맞게 삽입한다.
+- 선택 정렬은 한 바퀴 비교한 뒤 한 번 교환한다.
+- 두 정렬 모두 오름차순으로 정렬할 수 있다.
+
+
+
+
 ## 11월 26일
 
 ### 1. 재귀 함수(Recursive Function)
